@@ -1,0 +1,95 @@
+50-pixel/
+│
+├── public/
+│   ├── images/
+│   │   ├── hero/
+│   │   ├── portfolio/
+│   │   ├── portraits/
+│   │   ├── fashion/
+│   │   ├── events/
+│   │   └── about/
+│   ├── videos/
+│   ├── fonts/
+│   └── icons/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.scss
+│   │   ├── loading.tsx
+│   │   ├── not-found.tsx
+│   │   │
+│   │   ├── about/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── portfolio/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── page.tsx
+│   │   │
+│   │   └── contact/
+│   │       └── page.tsx
+│   │
+│   ├── components/
+│   │   │
+│   │   ├── layout/
+│   │   │   ├── Navbar/
+│   │   │   ├── Footer/
+│   │   │   └── Preloader/
+│   │   │
+│   │   ├── sections/
+│   │   │   ├── Hero/
+│   │   │   ├── Marquee/
+│   │   │   ├── FeaturedWork/
+│   │   │   ├── AboutPreview/
+│   │   │   ├── Services/
+│   │   │   └── ContactCTA/
+│   │   │
+│   │   ├── portfolio/
+│   │   │   ├── PortfolioGrid/
+│   │   │   ├── PortfolioCard/
+│   │   │   ├── CategoryFilter/
+│   │   │   └── ImageLightbox/
+│   │   │
+│   │   └── ui/
+│   │       ├── CustomCursor/
+│   │       ├── MagneticButton/
+│   │       ├── ImageReveal/
+│   │       └── SectionHeading/
+│   │
+│   ├── animations/
+│   │   ├── gsap/
+│   │   │   ├── animations.ts
+│   │   │   └── ScrollTrigger.ts
+│   │   ├── motion/
+│   │   │   ├── variants.ts
+│   │   │   └── transitions.ts
+│   │   └── index.ts
+│   │
+│   ├── hooks/
+│   │   ├── useGSAP.ts
+│   │   └── useMediaQuery.ts
+│   │
+│   ├── data/
+│   │   ├── navigation.ts
+│   │   ├── portfolio.ts
+│   │   └── services.ts
+│   │
+│   ├── lib/
+│   │   ├── utils.ts
+│   │   └── constants.ts
+│   │
+│   └── styles/
+│       ├── _variables.scss
+│       ├── _mixins.scss
+│       ├── _typography.scss
+│       └── _animations.scss
+│
+├── .env.local
+├── next.config.ts
+├── tsconfig.json
+├── package.json
+└── README.md

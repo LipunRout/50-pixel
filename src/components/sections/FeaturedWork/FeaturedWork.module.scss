@@ -1,0 +1,139 @@
+.section {
+  padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 4vw, 4rem);
+  background: #050505;
+  color: #f5f5f5;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow,
+.category {
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #00d9ff;
+}
+
+.title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  em {
+    display: block;
+    font-family: var(--font-playfair), serif;
+    font-weight: 400;
+  }
+}
+
+.intro { max-width: 24rem; margin: 0; color: #929292; line-height: 1.6; }
+
+// Expanding panels: one is wide, the rest are slim
+.panels {
+  display: flex;
+  gap: 0.6rem;
+  height: clamp(26rem, 72vh, 46rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panels:not(:hover):not(:focus-within) .panel:first-child,
+.panel:hover,
+.panel:focus-within { flex-grow: 4.5; }
+
+.card {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 45%);
+  }
+
+  &:focus-visible { outline: 2px solid #00d9ff; outline-offset: -4px; border-radius: 1.25rem; }
+}
+
+.image {
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.65);
+  transition: filter 0.5s, transform 0.8s;
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.name { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
+
+.panels:not(:hover):not(:focus-within) .panel:first-child,
+.panel:hover,
+.panel:focus-within {
+  .image { filter: none; transform: scale(1.03); }
+  .caption { opacity: 1; transform: none; }
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover { border-color: #00d9ff; }
+}
+
+// Phones: swipeable cards in full colour
+@media (max-width: 767px) {
+  .panels {
+    height: 27rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .panel { flex: 0 0 80%; scroll-snap-align: center; }
+  .panel .image { filter: none; }
+  .panel .caption { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .image, .caption { transition: none; }
+}

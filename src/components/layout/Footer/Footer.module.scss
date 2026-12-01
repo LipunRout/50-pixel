@@ -1,0 +1,241 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  position: relative;
+  background: $color-bg;
+  border-top: 1px solid $color-border;
+  padding: $space-3xl $space-section-x $space-xl;
+  isolation: isolate;
+}
+
+.footerInner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xl;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @include respond-to('lg') {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+.footerBrand {
+  flex: 1;
+  max-width: 300px;
+}
+
+.footerLogo {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  text-decoration: none;
+  color: $color-text;
+  margin-bottom: $space-lg;
+  
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.footerLogoMark {
+  width: 28px;
+  height: 28px;
+  color: $color-accent-cyan;
+  flex-shrink: 0;
+}
+
+.footerLogoText {
+  font-family: $font-display;
+  font-size: $text-lg;
+  font-weight: $weight-bold;
+  letter-spacing: $tracking-tighter;
+  color: $color-text;
+}
+
+.footerLogoAccent {
+  font-family: $font-serif;
+  font-style: italic;
+  font-weight: $weight-regular;
+  color: $color-accent-cyan;
+}
+
+.footerTagline {
+  @include text-body($text-sm, $weight-regular, $leading-relaxed, $color-muted);
+  max-width: 280px;
+}
+
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xl;
+  flex: 2;
+  justify-content: flex-end;
+  
+  @include respond-to('lg') {
+    justify-content: space-between;
+  }
+}
+
+.footerNavColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  min-width: 140px;
+}
+
+.footerNavTitle {
+  @include text-meta($text-xs, $weight-semibold, $tracking-widest, $color-text);
+  margin-bottom: $space-xs;
+}
+
+.footerNavLink {
+  @include text-body($text-sm, $weight-regular, $leading-relaxed, $color-muted);
+  text-decoration: none;
+  color: $color-muted;
+  transition: color $transition-base;
+  
+  &:hover {
+    color: $color-accent-cyan;
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+    border-radius: 2px;
+  }
+}
+
+.footerSocial {
+  display: flex;
+  gap: $space-md;
+}
+
+.footerSocialLink {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  color: $color-muted;
+  transition: all $transition-base;
+  
+  &:hover {
+    background: $color-accent-cyan;
+    border-color: $color-accent-cyan;
+    color: $color-bg;
+    transform: translateY(-2px);
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+  }
+  
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.footerBottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-lg;
+  padding-top: $space-xl;
+  border-top: 1px solid $color-border;
+  
+  @include respond-to('md') {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footerCopyright {
+  @include text-body($text-xs, $weight-regular, $leading-normal, $color-muted);
+  text-align: center;
+  
+  @include respond-to('md') {
+    text-align: left;
+  }
+}
+
+.footerLegal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-md;
+  
+  @include respond-to('md') {
+    justify-content: flex-end;
+  }
+}
+
+.footerLegalLink {
+  @include text-body($text-xs, $weight-regular, $leading-normal, $color-muted);
+  text-decoration: none;
+  color: $color-muted;
+  transition: color $transition-base;
+  
+  &:hover {
+    color: $color-accent-cyan;
+  }
+}
+
+.backToTop {
+  position: fixed;
+  bottom: $space-xl;
+  right: $space-xl;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-full;
+  background: $color-accent-cyan;
+  border: none;
+  color: $color-bg;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all $transition-base;
+  z-index: $z-sticky;
+  box-shadow: $shadow-lg;
+  
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  &:hover {
+    background: $color-accent-red;
+    transform: translateY(-4px);
+    box-shadow: $shadow-glow-red;
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+  }
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    bottom: $space-lg;
+    right: $space-lg;
+    width: 44px;
+    height: 44px;
+  }
+}

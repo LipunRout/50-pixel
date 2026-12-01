@@ -1,0 +1,360 @@
+// 50Pixel Design System - Mixins
+@use 'sass:math';
+@use './variables' as *;
+
+// Media Query Mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $bp-xl) { @content; }
+  } @else if $breakpoint == '2xl' {
+    @media (min-width: $bp-2xl) { @content; }
+  }
+}
+
+// Reduced Motion
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Container Mixin
+@mixin container($max-width: $container-xl) {
+  width: 100%;
+  max-width: $max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $space-section-x;
+  padding-right: $space-section-x;
+}
+
+// Flexbox Helpers
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-col-center {
+  @include flex-col;
+  align-items: center;
+  justify-content: center;
+}
+
+// Grid Helpers
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+// Text Styles
+@mixin text-display($size: $text-4xl, $weight: $weight-bold, $line-height: $leading-tight, $letter-spacing: $tracking-tighter) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+@mixin text-heading($size: $text-2xl, $weight: $weight-semibold, $line-height: $leading-snug, $letter-spacing: $tracking-tight) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+@mixin text-body($size: $text-base, $weight: $weight-regular, $line-height: $leading-normal, $color: $color-text) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  color: $color;
+}
+
+@mixin text-meta($size: $text-sm, $weight: $weight-medium, $letter-spacing: $tracking-wider, $color: $color-muted) {
+  font-family: $font-mono;
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: $letter-spacing;
+  text-transform: uppercase;
+  color: $color;
+}
+
+@mixin text-caption($size: $text-xs, $weight: $weight-regular, $color: $color-muted) {
+  font-family: $font-mono;
+  font-size: $size;
+  font-weight: $weight;
+  color: $color;
+}
+
+// Interactive States
+@mixin interactive-element {
+  transition: color $transition-base, background-color $transition-base, border-color $transition-base, transform $transition-base, opacity $transition-base;
+
+  &:hover {
+    @content;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// Button Base
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  padding: $space-md $space-xl;
+  font-family: $font-display;
+  font-size: $text-sm;
+  font-weight: $weight-medium;
+  letter-spacing: $tracking-wide;
+  text-transform: uppercase;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-base;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// Button Variants
+@mixin button-primary {
+  @include button-base;
+  background: $color-text;
+  color: $color-bg;
+
+  &:hover {
+    background: $color-muted;
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: transparent;
+  color: $color-text;
+  border: 1px solid $color-border;
+
+  &:hover {
+    background: $color-surface-elevated;
+    border-color: $color-text;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-accent {
+  @include button-base;
+  background: $color-accent-red;
+  color: $color-text;
+
+  &:hover {
+    background: lighten($color-accent-red, 10%);
+    box-shadow: $shadow-glow-red;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Link Styles
+@mixin link-styled($color: $color-text, $hover-color: $color-accent-cyan) {
+  color: $color;
+  text-decoration: none;
+  position: relative;
+  transition: color $transition-base;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: $hover-color;
+    transition: width $transition-base;
+  }
+
+  &:hover {
+    color: $hover-color;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+// Image Reveal
+@mixin image-reveal {
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease-out;
+    opacity: 0;
+  }
+
+  &.is-visible img {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Section Base
+@mixin section-base($padding-y: $space-section-y, $padding-x: $space-section-x, $bg: $color-bg) {
+  padding: $padding-y $padding-x;
+  background: $bg;
+
+  @include respond-to('md') {
+    padding-top: clamp(6rem, 13.5vw, 13.5rem);
+    padding-bottom: clamp(6rem, 13.5vw, 13.5rem);
+  }
+}
+
+// Visually Hidden (for accessibility)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Hardware Acceleration
+@mixin hardware-accelerate {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+// Text Gradient
+@mixin text-gradient($start: $color-accent-cyan, $end: $color-accent-red) {
+  background: linear-gradient(135deg, $start, $end);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// Glass Effect
+@mixin glass($bg: rgba(255, 255, 255, 0.05), $border: $color-border) {
+  background: $bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $border;
+}
+
+// Scrollbar Styling
+@mixin custom-scrollbar($track: transparent, $thumb: rgba(255, 255, 255, 0.2), $thumb-hover: rgba(255, 255, 255, 0.4)) {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius-full;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: $thumb-hover;
+  }
+}
+
+// Aspect Ratio
+@mixin aspect-ratio($width, $height) {
+  position: relative;
+  width: 100%;
+
+  &::before {
+    content: '';
+    display: block;
+    padding-top: math.div($height, $width) * 100%;
+  }
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Selection Styles
+@mixin selection-styles($bg: $color-accent-red, $color: $color-text) {
+  &::selection {
+    background: $bg;
+    color: $color;
+  }
+}
+
+// Keyframes Helper
+@mixin keyframes($name) {
+  @keyframes #{$name} {
+    @content;
+  }
+}

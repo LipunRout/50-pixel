@@ -1,0 +1,124 @@
+.header {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.pill,
+.mobileMenu {
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 12, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.pill {
+  position: relative;
+  height: 3.25rem;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  height: 100%;
+  padding: 0 0.5rem 0 1.1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f5f5f5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logoMark { width: 1.4rem; height: 1.4rem; color: #00d9ff; }
+.logoAccent { color: #00d9ff; }
+
+.links { display: flex; gap: 0.15rem; }
+
+.link {
+  position: relative;
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  color: #a3a3a3;
+  font-family: var(--font-dm-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  span { position: relative; }
+
+  &:hover { color: #fff; }
+  &[aria-current='page'] { color: #050505; }
+}
+
+.link .highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #f5f5f5;
+}
+
+.menuButton,
+.expandButton {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #f5f5f5;
+  cursor: pointer;
+}
+
+.menuButton { display: none; width: 2.5rem; height: 2.5rem; }
+.expandButton { position: absolute; inset: 0; }
+
+.logo,
+.link,
+.menuButton,
+.expandButton,
+.mobileLink {
+  &:focus-visible { outline: 2px solid #00d9ff; outline-offset: -2px; }
+}
+
+.mobileMenu {
+  display: none;
+  width: min(100%, 20rem);
+  background: rgba(12, 12, 12, 0.97); // solid, so page text does not show through
+  padding: 0.5rem;
+  border-radius: 1.25rem;
+}
+
+.mobileLink {
+  padding: 0.9rem 1rem;
+  border-radius: 0.8rem;
+  color: #f5f5f5;
+  text-decoration: none;
+
+  &[aria-current='page'] { background: rgba(255, 255, 255, 0.1); color: #00d9ff; }
+}
+
+@media (max-width: 767px) {
+  .links { display: none; }
+  .content { justify-content: space-between; gap: 3rem; }
+  .menuButton { display: grid; }
+  .mobileMenu { display: flex; flex-direction: column; }
+}

@@ -1,0 +1,153 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.contactCTA {
+  @include section-base($padding-y: $space-5xl);
+  background: $color-bg;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ctaBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ctaBgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.08;
+  filter: grayscale(1) contrast(1.5);
+}
+
+.ctaBgGradient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 20% 80%, rgba(255, 23, 79, 0.03) 0%, transparent 60%),
+    $color-bg;
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  @include container;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.ctaLabel {
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  margin-bottom: $space-lg;
+  display: block;
+}
+
+.ctaHeadline {
+  @include text-display($text-5xl, $weight-bold, $leading-tight, $tracking-tighter);
+  color: $color-text;
+  line-height: 0.95;
+  margin-bottom: $space-xl;
+  
+  .accent {
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: $weight-regular;
+    color: $color-accent-cyan;
+  }
+}
+
+.ctaDescription {
+  @include text-body($text-lg, $weight-regular, $leading-relaxed, $color-muted);
+  max-width: 600px;
+  margin: 0 auto $space-2xl;
+}
+
+.ctaActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+  margin-bottom: $space-3xl;
+  
+  @include respond-to('sm') {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.ctaPrimaryBtn {
+  @include button-primary;
+  padding: $space-md $space-2xl;
+  font-size: $text-sm;
+  
+  &:hover {
+    box-shadow: $shadow-glow-cyan;
+  }
+}
+
+.ctaSecondaryBtn {
+  @include button-secondary;
+  padding: $space-md $space-2xl;
+  font-size: $text-sm;
+}
+
+.ctaContactInfo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-xl;
+  padding-top: $space-2xl;
+  border-top: 1px solid $color-border;
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xs;
+  text-decoration: none;
+  color: $color-muted;
+  transition: color $transition-base;
+  
+  &:hover {
+    color: $color-accent-cyan;
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+    border-radius: $radius-sm;
+  }
+}
+
+.contactIcon {
+  width: 20px;
+  height: 20px;
+  color: $color-accent-cyan;
+  flex-shrink: 0;
+}
+
+.contactLabel {
+  @include text-meta($text-xs, $weight-medium, $tracking-widest);
+}
+
+.contactValue {
+  @include text-body($text-sm, $weight-regular, $leading-normal, $color-text);
+}
+
+@media (max-width: 768px) {
+  .ctaHeadline {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+  
+  .ctaContactInfo {
+    flex-direction: column;
+    gap: $space-lg;
+  }
+}

@@ -1,0 +1,158 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.servicesPreview {
+  @include section-base;
+  background: $color-bg;
+  position: relative;
+  isolation: isolate;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $color-border, transparent);
+  }
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: $space-3xl;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sectionLabel {
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  margin-bottom: $space-md;
+  display: block;
+}
+
+.sectionTitle {
+  @include text-display($text-4xl, $weight-bold, $leading-tight, $tracking-tighter);
+  color: $color-text;
+  line-height: 1;
+  
+  .accent {
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: $weight-regular;
+    color: $color-accent-cyan;
+  }
+}
+
+.sectionDescription {
+  @include text-body($text-lg, $weight-regular, $leading-relaxed, $color-muted);
+  margin-top: $space-lg;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to('xl') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.serviceCard {
+  position: relative;
+  padding: $space-xl;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition: border-color $transition-base, box-shadow $transition-base, transform $transition-base;
+  
+  &:hover {
+    border-color: $color-accent-cyan;
+    box-shadow: $shadow-glow-cyan;
+    transform: translateY(-4px);
+  }
+  
+  @include respond-to('md') {
+    padding: $space-2xl;
+  }
+}
+
+.serviceIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 217, 255, 0.1);
+  border-radius: $radius-md;
+  color: $color-accent-cyan;
+  margin-bottom: $space-lg;
+  
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.serviceName {
+  @include text-heading($text-xl, $weight-semibold, $leading-snug, $tracking-tight);
+  color: $color-text;
+  margin-bottom: $space-md;
+}
+
+.serviceDescription {
+  @include text-body($text-base, $weight-regular, $leading-relaxed, $color-muted);
+  margin-bottom: $space-xl;
+}
+
+.serviceFeatures {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+}
+
+.serviceFeature {
+  @include text-body($text-sm, $weight-regular, $leading-relaxed, $color-text);
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color-accent-cyan;
+    flex-shrink: 0;
+  }
+}
+
+.serviceLink {
+  @include link-styled($color-accent-cyan, $color-text);
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  
+  &:hover {
+    gap: $space-md;
+  }
+}
+
+@media (max-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,203 @@
+// 50Pixel Design System - Typography
+@use './variables' as *;
+@use './mixins' as *;
+
+// Global Base Typography
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @include text-body;
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-display;
+}
+
+// Selection
+@include selection-styles;
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $weight-bold;
+  line-height: $leading-tight;
+  letter-spacing: $tracking-tighter;
+  color: $color-text;
+}
+
+h1 { @include text-display($text-5xl); }
+h2 { @include text-display($text-4xl); }
+h3 { @include text-display($text-3xl); }
+h4 { @include text-heading($text-2xl); }
+h5 { @include text-heading($text-xl); }
+h6 { @include text-heading($text-lg); }
+
+// Paragraphs
+p {
+  @include text-body;
+  margin-bottom: $space-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Links
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-accent-cyan;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+    border-radius: 2px;
+  }
+}
+
+// Small text
+small {
+  @include text-caption;
+}
+
+// Mono text
+code, pre, kbd, samp {
+  font-family: $font-mono;
+}
+
+code {
+  font-size: 0.9em;
+  padding: 0.125em 0.375em;
+  background: $color-surface;
+  border-radius: $radius-sm;
+}
+
+pre {
+  padding: $space-lg;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  overflow-x: auto;
+  @include custom-scrollbar;
+
+  code {
+    padding: 0;
+    background: transparent;
+    font-size: $text-sm;
+  }
+}
+
+// Blockquotes
+blockquote {
+  border-left: 3px solid $color-accent-cyan;
+  padding-left: $space-lg;
+  margin: $space-xl 0;
+  font-style: italic;
+  color: $color-muted;
+  font-size: $text-lg;
+  line-height: $leading-relaxed;
+}
+
+// Horizontal Rule
+hr {
+  border: none;
+  border-top: 1px solid $color-border;
+  margin: $space-2xl 0;
+}
+
+// Lists
+ul, ol {
+  margin: $space-md 0;
+  padding-left: $space-xl;
+  line-height: $leading-relaxed;
+}
+
+li {
+  margin-bottom: $space-xs;
+}
+
+// Fluid Type Scale Utility Classes
+// These can be applied directly when needed
+.text-display-1 { @include text-display($text-7xl); }
+.text-display-2 { @include text-display($text-6xl); }
+.text-display-3 { @include text-display($text-5xl); }
+.text-display-4 { @include text-display($text-4xl); }
+
+.text-heading-1 { @include text-heading($text-3xl); }
+.text-heading-2 { @include text-heading($text-2xl); }
+.text-heading-3 { @include text-heading($text-xl); }
+.text-heading-4 { @include text-heading($text-lg); }
+
+.text-body-lg { @include text-body($text-lg); }
+.text-body { @include text-body($text-base); }
+.text-body-sm { @include text-body($text-sm); }
+
+.text-meta { @include text-meta; }
+.text-caption { @include text-caption; }
+
+// Font Family Utilities
+.font-display { font-family: $font-display; }
+.font-mono { font-family: $font-mono; }
+.font-serif { font-family: $font-serif; }
+
+// Font Weight Utilities
+.font-light { font-weight: $weight-light; }
+.font-regular { font-weight: $weight-regular; }
+.font-medium { font-weight: $weight-medium; }
+.font-semibold { font-weight: $weight-semibold; }
+.font-bold { font-weight: $weight-bold; }
+
+// Text Alignment
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// Text Colors
+.text-primary { color: $color-text-primary; }
+.text-secondary { color: $color-text-secondary; }
+.text-muted { color: $color-muted; }
+.text-accent-red { color: $color-accent-red; }
+.text-accent-cyan { color: $color-accent-cyan; }
+
+// Text Transforms
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+.normal-case { text-transform: none; }
+
+// Text Decoration
+.underline { text-decoration: underline; }
+.line-through { text-decoration: line-through; }
+.no-underline { text-decoration: none; }
+
+// Overflow
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.break-words {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+// Gradient Text
+.text-gradient {
+  @include text-gradient;
+}
+
+.text-gradient-red-cyan {
+  @include text-gradient($color-accent-red, $color-accent-cyan);
+}
+
+.text-gradient-cyan-red {
+  @include text-gradient($color-accent-cyan, $color-accent-red);
+}

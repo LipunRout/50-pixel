@@ -1,0 +1,188 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.categories {
+  @include section-base;
+  background: $color-bg;
+  position: relative;
+  isolation: isolate;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 800px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $color-border, transparent);
+  }
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: $space-3xl;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sectionLabel {
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  margin-bottom: $space-md;
+  display: block;
+}
+
+.sectionTitle {
+  @include text-display($text-4xl, $weight-bold, $leading-tight, $tracking-tighter);
+  color: $color-text;
+  line-height: 1;
+  
+  .accent {
+    font-family: $font-serif;
+    font-style: italic;
+    font-weight: $weight-regular;
+    color: $color-accent-cyan;
+  }
+}
+
+.sectionDescription {
+  @include text-body($text-lg, $weight-regular, $leading-relaxed, $color-muted);
+  margin-top: $space-lg;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to('xl') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.categoryCard {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  text-decoration: none;
+  display: block;
+  transition: border-color $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    border-color: $color-accent-cyan;
+    box-shadow: $shadow-glow-cyan;
+  }
+  
+  &:focus-visible {
+    outline: none;
+    box-shadow: $focus-ring;
+  }
+}
+
+.categoryImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.categoryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.categoryCard:hover .categoryImage {
+  transform: scale(1.08);
+}
+
+.categoryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(5, 5, 5, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: $space-xl;
+  pointer-events: none;
+}
+
+.categoryContent {
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.categoryLabel {
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  margin-bottom: $space-xs;
+  display: block;
+}
+
+.categoryName {
+  @include text-heading($text-2xl, $weight-bold, $leading-tight, $tracking-tight);
+  color: $color-text;
+  margin-bottom: $space-sm;
+}
+
+.categoryDescription {
+  @include text-body($text-sm, $weight-regular, $leading-relaxed, $color-muted);
+  margin-bottom: $space-lg;
+  max-width: 200px;
+}
+
+.categoryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-accent-cyan);
+  transition: gap $transition-base;
+  
+  &:hover {
+    gap: $space-md;
+  }
+  
+  svg {
+    flex-shrink: 0;
+    transition: transform $transition-base;
+  }
+  
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.categoryCount {
+  position: absolute;
+  top: $space-lg;
+  right: $space-lg;
+  @include text-meta($text-xs, $weight-medium, $tracking-widest, $color-text);
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(10px);
+  padding: $space-xs $space-md;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .categoryCard {
+    aspect-ratio: 16/10;
+  }
+}
