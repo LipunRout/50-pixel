@@ -91,7 +91,7 @@ export default function Footer() {
       </div>
 
       <p className={styles.wordmark} aria-hidden="true">50Pixel</p>
-      <p className={styles.copyright}>© 2026 50Pixel. All rights reserved.</p>
+      <p className={styles.copyright}>© 2026 Lexiva. All rights reserved. | Designed By Lipun .</p>
 
       <button
         type="button"
