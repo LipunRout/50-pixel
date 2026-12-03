@@ -1,74 +1,47 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ArrowUpRight, User, Shirt, Briefcase, Calendar, Aperture } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowUpRight, Aperture, Briefcase, Calendar, Shirt, User } from 'lucide-react';
 import { portfolioCategories } from '@/data/portfolio';
 import styles from './Services.module.scss';
 
-const categoryIcons = {
-  portrait: User,
-  fashion: Shirt,
-  commercial: Briefcase,
-  events: Calendar,
-};
+const categoryIcons = { portrait: User, fashion: Shirt, commercial: Briefcase, events: Calendar };
 
 export default function Categories() {
   return (
     <section id="categories" className={styles.categories} aria-labelledby="categories-heading">
-      <header className={styles.sectionHeader}>
-        <span className={styles.sectionLabel}>PHOTOGRAPHY CATEGORIES</span>
-        <h2 id="categories-heading" className={styles.sectionTitle}>
-          OUR <span className="accent">SPECIALTIES.</span>
+      <header className={styles.header}>
+        <p className={styles.label}>Photography Categories</p>
+        <h2 id="categories-heading" className={styles.title}>
+          Our <em>specialties.</em>
         </h2>
-        <p className={styles.sectionDescription}>
+        <p className={styles.intro}>
           Explore our diverse portfolio across multiple photography disciplines.
         </p>
       </header>
 
-      <div className={styles.categoriesGrid} role="list">
-        {portfolioCategories.map((category, index) => {
+      <ul className={styles.grid}>
+        {portfolioCategories.map((category) => {
           const Icon = categoryIcons[category.id as keyof typeof categoryIcons] || Aperture;
           return (
-            <motion.article
-              key={category.id}
-              className={styles.categoryCard}
-              role="listitem"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              <Link href={category.href} className={styles.categoryImageWrapper} aria-label={`View ${category.label} portfolio`}>
-                <motion.img
-                  className={styles.categoryImage}
-                  src={category.image}
-                  alt=""
-                  loading="lazy"
-                  initial={{ scale: 1.05 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-                />
-                <div className={styles.categoryOverlay}>
-                  <div className={styles.categoryContent}>
-                    <span className={styles.categoryLabel}>
-                      <Icon className="inline-block mr-1 h-3 w-3" aria-hidden="true" />
-                      {category.label.toUpperCase()}
-                    </span>
-                    <h3 className={styles.categoryName}>{category.label}</h3>
-                    <p className={styles.categoryDescription}>{category.description}</p>
-                    <Link href={category.href} className={styles.categoryLink}>
-                      Explore
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </Link>
-                  </div>
+            <li key={category.id}>
+              <Link href={category.href} className={styles.card}>
+                <div className={styles.frame}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={category.image} alt="" loading="lazy" className={styles.image} />
+                  <span className={styles.count}>{category.count} projects</span>
                 </div>
+                <span className={styles.icon}>
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3 className={styles.name}>{category.label}</h3>
+                <p className={styles.text}>{category.description}</p>
+                <span className={styles.explore}>
+                  Explore <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
               </Link>
-              <span className={styles.categoryCount}>{category.count} Projects</span>
-            </motion.article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Aperture, MessageSquare, Send, Link as LinkIcon, Mail, ChevronUp } from 'lucide-react';
+import { Aperture, ChevronUp, Link as LinkIcon, Mail, MessageSquare, Send } from 'lucide-react';
 import styles from './Footer.module.scss';
 
 const navColumns = [
@@ -33,16 +33,9 @@ const navColumns = [
       { href: '/contact', label: 'Collaborate' },
     ],
   },
-  {
-    title: 'Legal',
-    links: [
-      { href: '/privacy', label: 'Privacy Policy' },
-      { href: '/terms', label: 'Terms of Service' },
-      { href: '/cookies', label: 'Cookie Policy' },
-    ],
-  },
 ];
 
+// TODO: confirm these accounts with the client
 const socialLinks = [
   { href: 'https://instagram.com/50pixel', icon: MessageSquare, label: 'Instagram' },
   { href: 'https://twitter.com/50pixel', icon: Send, label: 'Twitter' },
@@ -52,83 +45,61 @@ const socialLinks = [
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [currentYear] = useState(2025);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 300);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setShowBackToTop(window.scrollY > 300);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className={styles.footer} role="contentinfo">
-      <div className={styles.footerInner}>
-        <div className={styles.footerBrand}>
-          <Link href="/" className={styles.footerLogo} aria-label="50Pixel - Home">
-            <Aperture className={styles.footerLogoMark} aria-hidden="true" />
-            <span className={styles.footerLogoText}>
-              50PIXEL
-              <span className={styles.footerLogoAccent}>.</span>
-            </span>
+    <footer className={styles.footer}>
+      <div className={styles.top}>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.logo} aria-label="50Pixel - Home">
+            <Aperture size={26} aria-hidden="true" /> 50PIXEL
           </Link>
-          <p className={styles.footerTagline}>
-            Photography beyond the ordinary. Stories captured through light, perspective, and imagination.
+          <p>
+            Photography beyond the ordinary. Stories captured through light, perspective,
+            and imagination.
           </p>
+          <div className={styles.social}>
+            {socialLinks.map(({ href, icon: Icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
 
-        <nav className={styles.footerNav} aria-label="Footer navigation">
+        <nav className={styles.nav} aria-label="Footer navigation">
           {navColumns.map((column) => (
-            <div key={column.title} className={styles.footerNavColumn}>
-              <span className={styles.footerNavTitle}>{column.title}</span>
+            <div key={column.title}>
+              <h2>{column.title}</h2>
               {column.links.map((link) => (
-                <Link key={link.href} href={link.href} className={styles.footerNavLink}>
-                  {link.label}
-                </Link>
+                <Link key={link.label} href={link.href}>{link.label}</Link>
               ))}
             </div>
           ))}
         </nav>
-
-        <div className={styles.footerSocial} aria-label="Social media links">
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              className={styles.footerSocialLink}
-              aria-label={social.label}
-              target={social.href.startsWith('http') ? '_blank' : undefined}
-              rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-            >
-              <social.icon aria-hidden="true" />
-            </a>
-          ))}
-        </div>
       </div>
 
-      <div className={styles.footerBottom}>
-        <p className={styles.footerCopyright}>
-          © {currentYear} 50Pixel. All rights reserved.
-        </p>
-        <div className={styles.footerLegal}>
-          <Link href="/privacy" className={styles.footerLegalLink}>Privacy</Link>
-          <Link href="/terms" className={styles.footerLegalLink}>Terms</Link>
-          <Link href="/cookies" className={styles.footerLegalLink}>Cookies</Link>
-        </div>
-      </div>
+      <p className={styles.wordmark} aria-hidden="true">50Pixel</p>
+      <p className={styles.copyright}>© 2026 50Pixel. All rights reserved.</p>
 
       <button
+        type="button"
         className={`${styles.backToTop} ${showBackToTop ? styles.visible : ''}`}
-        onClick={scrollToTop}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        title="Back to top"
       >
-        <ChevronUp aria-hidden="true" />
+        <ChevronUp size={20} aria-hidden="true" />
       </button>
     </footer>
   );

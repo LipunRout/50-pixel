@@ -1,58 +1,40 @@
-'use client';
-
-import { Mail, MessageSquare, MapPin, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowUpRight, Mail, MapPin, MessageSquare } from 'lucide-react';
 import styles from './ContactCTA.module.scss';
 
 export default function ContactCTA() {
   return (
-    <section id="contact" className={styles.contactCTA} aria-labelledby="contact-heading">
-      <div className={styles.ctaBackground} aria-hidden="true">
-        <img
-          src="https://images.unsplash.com/photo-1492052728306-f710aba484e4?w=1920&q=80"
-          alt=""
-          className={styles.ctaBgImage}
-        />
-        <div className={styles.ctaBgGradient} />
-      </div>
+    <section id="contact" className={styles.section} aria-labelledby="contact-heading">
+      <div className={styles.panel}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/hero/50pixel-12.jpg" alt="" loading="lazy" className={styles.background} />
 
-      <div className={styles.ctaContent}>
-        <span className={styles.ctaLabel}>GET IN TOUCH</span>
-        <h2 id="contact-heading" className={styles.ctaHeadline}>
-          HAVE A STORY<br />
-          <span className="accent">WORTH CAPTURING?</span>
+        <p className={styles.label}>Get in touch</p>
+        <h2 id="contact-heading" className={styles.title}>
+          Have a story <em>worth capturing?</em>
         </h2>
-        <p className={styles.ctaDescription}>
-          We&apos;re always excited to hear about new projects. Whether you have a clear brief 
+        <p className={styles.text}>
+          We&apos;re always excited to hear about new projects. Whether you have a clear brief
           or just the seed of an idea, let&apos;s start a conversation.
         </p>
 
-        <div className={styles.ctaActions}>
-          <Link href="/contact" className={styles.ctaPrimaryBtn}>
-            Start a Project
-            <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+        <div className={styles.actions}>
+          <Link href="/contact" className={styles.primary}>
+            Start a Project <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-          <Link href="/portfolio" className={styles.ctaSecondaryBtn}>
-            View Portfolio
-          </Link>
+          <Link href="/portfolio" className={styles.secondary}>View Portfolio</Link>
         </div>
 
-        <div className={styles.ctaContactInfo}>
-          <a href="mailto:hello@50pixel.com" className={styles.contactItem}>
-            <Mail className={styles.contactIcon} aria-hidden="true" />
-            <span className={styles.contactLabel}>EMAIL</span>
-            <span className={styles.contactValue}>hello@50pixel.com</span>
+        <div className={styles.info}>
+          <a href="mailto:hello@50pixel.com">
+            <Mail size={16} aria-hidden="true" /> hello@50pixel.com
           </a>
-          <a href="https://instagram.com/50pixel" target="_blank" rel="noopener noreferrer" className={styles.contactItem}>
-            <MessageSquare className={styles.contactIcon} aria-hidden="true" />
-            <span className={styles.contactLabel}>INSTAGRAM</span>
-            <span className={styles.contactValue}>@50pixel</span>
+          <a href="https://instagram.com/50pixel" target="_blank" rel="noopener noreferrer">
+            <MessageSquare size={16} aria-hidden="true" /> @50pixel
           </a>
-          <address className={styles.contactItem}>
-            <MapPin className={styles.contactIcon} aria-hidden="true" />
-            <span className={styles.contactLabel}>STUDIO</span>
-            <span className={styles.contactValue}>NYC · LONDON · WORLDWIDE</span>
-          </address>
+          <span>
+            <MapPin size={16} aria-hidden="true" /> NYC · London · Worldwide
+          </span>
         </div>
       </div>
     </section>
